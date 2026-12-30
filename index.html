@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta name="google-site-verification" content="sNLOpo5KN41SDMAUBBrcDLou3KhsHw0YVgFotnVRtEc" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TUẤN STORE - Kho Game & Dây Sạc</title>
+  <style>
+    :root {
+      --bg-dark: #090514;
+      --bg-card: #140c2b;
+      --neon-cyan: #00f0ff;
+      --neon-pink: #ff007f;
+      --neon-purple: #8a2be2;
+      --text-main: #ffffff;
+      --text-sub: #a89ec9;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg-dark); color: var(--text-main);
+      background-image: radial-gradient(circle at 15% 15%, rgba(138, 43, 226, 0.28), transparent 40%),
+                        radial-gradient(circle at 85% 30%, rgba(0, 240, 255, 0.18), transparent 40%);
+      min-height: 100vh; padding-bottom: 60px;
+    }
+    header {
+      position: sticky; top: 0; z-index: 100; background: rgba(9, 5, 20, 0.92);
+      backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding: 14px 18px;
+    }
+    .nav-container {
+      max-width: 1150px; margin: 0 auto; display: flex; align-items: center;
+      justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .logo { font-size: 1.3rem; font-weight: 800; color: var(--neon-cyan); text-decoration: none; }
+    .search-box { flex: 1; max-width: 260px; min-width: 160px; }
+    .search-box input {
+      width: 100%; padding: 8px 14px; border-radius: 99px;
+      border: 1px solid rgba(0, 240, 255, 0.4); background: rgba(255, 255, 255, 0.08); color: #fff; outline: none;
+    }
+    .hero-section { max-width: 1150px; margin: 20px auto; padding: 0 16px; }
+    .hero-banner {
+      border-radius: 18px; padding: 28px 22px; background-size: cover; background-position: center;
+      border: 1.5px solid rgba(255, 0, 127, 0.5); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .profile-row { display: flex; align-items: center; gap: 14px; }
+    .shop-avatar {
+      width: 64px; height: 64px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--neon-cyan); background: #1d113d; flex-shrink: 0;
+    }
+    .hero-badge {
+      display: inline-block; padding: 4px 10px; border-radius: 99px;
+      background: rgba(0, 240, 255, 0.15); border: 1px solid var(--neon-cyan);
+      color: var(--neon-cyan); font-size: 0.75rem; font-weight: 700; margin-bottom: 4px;
+    }
+    .hero-title { font-size: 1.55rem; font-weight: 800; line-height: 1.2; }
+    .hero-title span { color: var(--neon-cyan); }
+    .hero-desc { color: var(--text-sub); font-size: 0.92rem; line-height: 1.5; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn-cyan {
+      padding: 10px 18px; border-radius: 10px; background: var(--neon-cyan);
+      color: #05030d; font-weight: 700; text-decoration: none; font-size: 0.9rem;
+    }
+    .btn-pink-outline {
+      padding: 10px 18px; border-radius: 10px; background: rgba(255, 0, 127, 0.15);
+      color: #fff; font-weight: 700; text-decoration: none; border: 1.5px solid var(--neon-pink); font-size: 0.9rem;
+    }
+    .social-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .social-chip {
+      padding: 6px 12px; border-radius: 8px; background: rgba(255, 255, 255, 0.08);
+      color: #fff; text-decoration: none; font-size: 0.82rem; font-weight: 600; border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .container { max-width: 1150px; margin: 0 auto; padding: 0 16px; }
+    .section-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin: 32px 0 18px; flex-wrap: wrap; gap: 12px; width: 100%;
+    }
+    .section-title { font-size: 1.25rem; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+    .section-title::before {
+      content: ''; width: 5px; height: 22px; border-radius: 4px;
+      background: linear-gradient(to bottom, var(--neon-cyan), var(--neon-pink));
+    }
+    .filter-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 7px 14px; border-radius: 99px; border: 1px solid rgba(255, 255, 255, 0.18);
+      background: var(--bg-card); color: var(--text-sub); font-weight: 600; font-size: 0.85rem; cursor: pointer;
+    }
+    .tab-btn.active { background: linear-gradient(90deg, var(--neon-purple), var(--neon-pink)); color: #fff; border-color: transparent; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 18px; width: 100%; }
+    .card {
+      background: var(--bg-card); border-radius: 16px; overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12); display: flex; flex-direction: column;
+    }
+    .card-cover { position: relative; height: 145px; background: linear-gradient(135deg, #2b1055, #120929); overflow: hidden; }
+    .card-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .tag-badge {
+      position: absolute; top: 10px; right: 10px; padding: 4px 10px; border-radius: 6px;
+      font-size: 0.72rem; font-weight: 700; background: rgba(9, 5, 20, 0.88);
+      color: var(--neon-cyan); border: 1px solid var(--neon-cyan);
+    }
+    .tag-badge.sale { color: #ff4da6; border-color: #ff4da6; }
+    .card-body { padding: 14px; display: flex; flex-direction: column; flex: 1; gap: 12px; }
+    .app-info { display: flex; align-items: center; gap: 12px; }
+    .app-icon {
+      width: 50px; height: 50px; border-radius: 12px; object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.2); flex-shrink: 0; background: #231447;
+    }
+    .app-meta h3 { font-size: 1rem; font-weight: 700; margin-bottom: 3px; }
+    .app-meta p { font-size: 0.8rem; color: var(--text-sub); }
+    .price-tag { font-size: 1.1rem; font-weight: 800; color: var(--neon-cyan); }
+    .price-old { font-size: 0.82rem; color: var(--text-sub); text-decoration: line-through; margin-left: 6px; }
+    .card-actions { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-full { grid-column: span 2; }
+    .btn-card {
+      padding: 9px 10px; border-radius: 8px; text-align: center; text-decoration: none;
+      font-size: 0.84rem; font-weight: 700; display: block;
+    }
+    .btn-download { background: linear-gradient(90deg, #00c6ff, #0072ff); color: #fff; }
+    .btn-key { background: rgba(255, 0, 127, 0.16); color: #ff66b2; border: 1px solid rgba(255, 0, 127, 0.45); }
+    .btn-guide { background: rgba(255, 255, 255, 0.1); color: #e2e2e2; }
+    .btn-buy { background: linear-gradient(90deg, #ff007f, #7928ca); color: #fff; }
+    footer { margin-top: 50px; text-align: center; color: var(--text-sub); font-size: 0.84rem; padding: 20px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">TUẤN STORE</a>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="🔍 Tìm game hoặc dây sạc..." />
+      </div>
+    </div>
+  </header>
+  <section class="hero-section">
+    <div class="hero-banner" id="heroBanner">
+      <div class="profile-row">
+        <img id="avatarShop" alt="Avatar" class="shop-avatar" />
+        <div>
+          <span class="hero-badge">⚡ UY TÍN • CẬP NHẬT 24/7</span>
+          <h1 class="hero-title">ENTER THE <span>GAME &amp; TECH</span></h1>
+        </div>
+      </div>
+      <p class="hero-desc">Kho tải game iOS/Android tốc độ cao kèm phân phối dây sạc nhanh siêu bền dành cho game thủ. Bảo hành lỗi 1 đổi 1.</p>
+      <div class="hero-actions">
+        <a href="#games" class="btn-cyan">⬇ Tải Game Ngay</a>
+        <a href="#cables" class="btn-pink-outline">⚡ Xem Dây Sạc</a>
+      </div>
+      <div class="social-bar">
+        <a id="linkNhomZalo" target="_blank" class="social-chip">💬 Nhóm Zalo Hỗ Trợ</a>
+        <a id="linkGoiDien" class="social-chip">📞 Gọi Trực Tiếp</a>
+        <a id="linkTikTok" target="_blank" class="social-chip">🎵 TikTok Shop</a>
+      </div>
+    </div>
+  </section>
+  <main class="container">
+    <div class="section-header" id="games">
+      <h2 class="section-title">KHO TẢI GAME HOT</h2>
+      <div class="filter-tabs" id="filterTabs"></div>
+    </div>
+    <div class="grid" id="gameGrid"></div>
+    <div class="section-header" id="cables">
+      <h2 class="section-title">DÂY SẠC &amp; PHỤ KIỆN GAMING</h2>
+    </div>
+    <div class="grid" id="cableGrid"></div>
+  </main>
+  <footer>© 2026 TUẤN STORE - Kho Game &amp; Phụ Kiện Dây Sạc.</footer>
+  <script>
+    // 1. THÔNG TIN AVATAR, ẢNH BÌA SHOP & LINK ZALO
+    const CAU_HINH = {
+      soDienThoai: "0397636248",
+      linkNhomZalo: "https://zalo.me/0397636248",
+      linkTikTok: "https://www.tiktok.com/@vn.tun8512?_r=1&_t=ZS-9CZvNCa50Xh",
+      linkAvatar: "https://i.postimg.cc/SNYS2t8D/tai-xuong.png",
+      linkAnhBiaShop: "https://i.postimg.cc/pLtH9VPN/taoanhdep-banner-dv-48353.jpg"
+    };
+
+    // 2. DANH SÁCH GAME (CHỈ CẦN ẢNH BÌA, ICON & LINK TẢI)
+    const DANH_SACH_GAME = [
+      {
+        ten: "FC ANDROID",
+        heDieuHanh: "android",
+        nhan: "android",
+        moTa: "Bản mới nhất • Hỗ trợ android",
+        anhBia: "https://i.postimg.cc/sXLy6p7R/Screenshot-2026-12-27-17-32-56-49.jpg",
+        anhIcon: "https://i.postimg.cc/hPTzmjRL/images-(3).jpg",
+        linkTai: "https://layma.net/gmQHdZfNZ"
+      },
+      {
+        ten: "LIÊN QUÂN",
+        heDieuHanh: "android",
+        nhan: "android",
+        moTa: "Cài trực tiếp • Tốc độ cao",
+        anhBia: "https://i.postimg.cc/KYX0N4RQ/6921387d801f4ca3b4eb8e7a56f5db3a.webp",
+        anhIcon: "https://i.postimg.cc/7hqcNhtQ/tai-xuong.webp",
+        linkTai: "https://layma.net/dXCe1gCPG"
+      },
+      {
+        ten: "LIÊN QUÂN",
+        heDieuHanh: "iOS",
+        nhan: "iOS",
+        moTa: "giúp nhìn map đẳng cấp",
+        anhBia: "https://i.postimg.cc/pLQFwdsZ/IMG-20261227-202927-724.jpg",
+        anhIcon: "https://i.postimg.cc/7hqcNhtQ/tai-xuong.webp",
+        linkTai: "https://layma.net/5K3y0pccJ"
+      },
+      {
+        ten: "8ball pool",
+        heDieuHanh: "ios",
+        nhan: "iOS ",
+        moTa: "Hỗ trợ pro hơn",
+        anhBia: "https://i.postimg.cc/hvxLh10t/IMG-20261227-203214-265.jpg",
+        anhIcon: "https://i.postimg.cc/N0zm4zJj/images-(4).jpg",
+        linkTai: "https://layma.net/6QoauPUm7"
+     },
+      {
+        ten: "chiến dịch huyền thoại",
+        heDieuHanh: "ios",
+        nhan: "iOS ",
+        moTa: "MOD FULL TIỀN VÀNG LEVEL SÚNG ",
+        anhBia: "https://i.postimg.cc/fR1Q4xb0/IMG-20261227-221339-955.jpg",
+        anhIcon: "https://i.postimg.cc/jdjpL8wt/tai-xuong-(1).jpg",
+        linkTai: "https://layma.net/FapRvOXil"
+      },
+       {
+        ten: "free fire flou",
+        heDieuHanh: "ios",
+        nhan: "iOS ",
+        moTa: "Hỗ trợ pro hơn",
+        anhBia: "https://i.postimg.cc/XqzCp8NF/6163629110782007061.jpg",
+        anhIcon: "https://i.postimg.cc/k4jVpcbK/tai-xuong.jpg",
+        linkTai: "https://link4m.org/7HHFknc5"
+      },
+       {
+        ten: "PLAY TOGETHER",
+        heDieuHanh: "ios",
+        nhan: "iOS ",
+        moTa: "MOD MENU ",
+        anhBia: "https://i.postimg.cc/fLkWJhVq/6163507546027660134.jpg",
+        anhIcon: "https://i.postimg.cc/Zq5vF29m/tai-xuong-(1).jpg",
+        linkTai: "https://link4m.org/3YUxlf"
+      },
+       {
+        ten: "8ball pool",
+        heDieuHanh: "android",
+        nhan: "android",
+        moTa: "Hỗ trợ pro hơn",
+        anhBia: "https://i.postimg.cc/hvxLh10t/IMG-20261227-203214-265.jpg",
+        anhIcon: "https://i.postimg.cc/N0zm4zJj/images-(4).jpg",
+        linkTai: "https://layma.net/Z7OpeprcU"
+     },
+      {
+        ten: "liên quân",
+        heDieuHanh: "android",
+        nhan: "android",
+        moTa: "Hỗ trợ pro hơn",
+        anhBia: "https://i.postimg.cc/BZ8mMf4k/IMG-20261229-204819-360.jpg",
+        anhIcon: "https://i.postimg.cc/7hqcNhtQ/tai-xuong.webp",
+        linkTai: "https://layma.net/4YcvgQEnE"
+     },
+      {
+        ten: "zolo pubg delta force",
+        heDieuHanh: "android",
+        nhan: "android",
+        moTa: "Hỗ trợ pro hơn",
+        anhBia: "https://i.postimg.cc/CKQjqdBS/Screenshot-2026-12-28-18-45-05-41.jpg",
+        anhIcon: "https://i.postimg.cc/7hqcNhtQ/tai-xuong.webp",
+        linkTai: "https://layma.net/0jHD9fPUH"
+     }
+   ];
+    
+    // 3. DANH SÁCH DÂY SẠC
+    const DANH_SACH_DAY_SAC = [
+      {
+        ten: "Cáp Sạc Nhanh iPhone PD 27W",
+        nhan: "BÁN CHẠY",
+        moTa: "Dây bọc dù chống đứt • Sạc 50% trong 30 phút",
+        giaMoi: "170.000đ",
+        giaMoi: "170.000đ",
+        anhSanPham: "https://i.postimg.cc/J4YpgPdg/f4572e3c9e05416ebc1fcb87a12e34b6.webp",
+        anhIcon: "https://placehold.co"
+      },
+      {
+        ten: "Dây Sạc chân typce Android",
+        nhan: "GAMING LED",
+        moTa: "Không cấn tay khi cầm ngang • Android & Type-C",
+        giaMoi: "170.000đ",
+        giaCu: "170.000đ",
+        anhSanPham: "https://i.postimg.cc/Hsn2Qbsf/c8ea631b4ebe4d18a842b2c0daa0ecab.webp",
+        anhIcon: "https://placehold.co"
+      },
+      {
+        ten: "Cáp Sạc Siêu Nhanh Type-C Android",
+        nhan: "SIÊU TỐC 120W",
+        moTa: "Lõi đồng dày chịu tải cao • Samsung, Xiaomi, iPad",
+        giaMoi: "170.000đ",
+        giaCu: "180.000đ",
+        anhSanPham: "https://i.postimg.cc/qRHbwqZK/053d81b7dc414ac7ace8d20e7c4384e0.webp",
+        anhIcon: "https://placehold.co"
+      }
+    ];
+
+    // 4. HỆ THỐNG TỰ ĐỘNG HIỂN THỊ (KHÔNG CẦN SỬA)
+    function el(tag, cls, txt) {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (txt) n.textContent = txt;
+      return n;
+    }
+
+    document.getElementById('avatarShop').src = CAU_HINH.linkAvatar;
+    document.getElementById('heroBanner').style.backgroundImage = "linear-gradient(120deg, rgba(16,8,38,0.88) 35%, rgba(68,14,110,0.75) 100%), url('" + CAU_HINH.linkAnhBiaShop + "')";
+    document.getElementById('linkNhomZalo').href = CAU_HINH.linkNhomZalo;
+    document.getElementById('linkGoiDien').href = "tel:" + CAU_HINH.soDienThoai;
+    document.getElementById('linkTikTok').href = CAU_HINH.linkTikTok;
+
+    const filterTabs = document.getElementById('filterTabs');
+    [
+      { id: 'all', label: 'Tất cả (' + DANH_SACH_GAME.length + ')' },
+      { id: 'ios', label: 'Game iOS' },
+      { id: 'android', label: 'Game Android' }
+    ].forEach((t, i) => {
+      const btn = el('button', i === 0 ? 'tab-btn active' : 'tab-btn', t.label);
+      btn.onclick = () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('#gameGrid .item-card').forEach(c => {
+          c.style.display = (t.id === 'all' || c.dataset.category === t.id) ? 'flex' : 'none';
+        });
+      };
+      filterTabs.appendChild(btn);
+    });
+
+    const gameGrid = document.getElementById('gameGrid');
+    DANH_SACH_GAME.forEach(g => {
+      const card = el('div', 'card item-card');
+      card.dataset.category = g.heDieuHanh;
+      card.dataset.name = g.ten.toLowerCase();
+
+      const cover = el('div', 'card-cover');
+      const img1 = el('img'); img1.src = g.anhBia;
+      cover.append(img1, el('span', 'tag-badge', g.nhan));
+
+      const body = el('div', 'card-body');
+      const info = el('div', 'app-info');
+      const img2 = el('img', 'app-icon'); img2.src = g.anhIcon;
+      const meta = el('div', 'app-meta');
+      meta.append(el('h3', '', g.ten), el('p', '', g.moTa));
+      info.append(img2, meta);
+
+      const act = el('div', 'card-actions');
+      const b1 = el('a', 'btn-card btn-download btn-full', '⬇ Tải Game Ngay'); b1.href = g.linkTai; b1.target = '_blank';
+      const b2 = el('a', 'btn-card btn-guide btn-full', '💬 Nhóm Zalo Hỗ Trợ'); b2.href = CAU_HINH.linkNhomZalo; b2.target = '_blank';
+      act.append(b1, b2);
+
+      body.append(info, act);
+      card.append(cover, body);
+      gameGrid.appendChild(card);
+    });
+
+    const cableGrid = document.getElementById('cableGrid');
+    DANH_SACH_DAY_SAC.forEach(c => {
+      const card = el('div', 'card item-card');
+      card.dataset.name = c.ten.toLowerCase();
+
+      const cover = el('div', 'card-cover');
+      const img1 = el('img'); img1.src = c.anhSanPham;
+      cover.append(img1, el('span', 'tag-badge sale', c.nhan));
+
+      const body = el('div', 'card-body');
+      const info = el('div', 'app-info');
+      const img2 = el('img', 'app-icon'); img2.src = c.anhIcon;
+      const meta = el('div', 'app-meta');
+      meta.append(el('h3', '', c.ten), el('p', '', c.moTa));
+      info.append(img2, meta);
+
+      const price = el('div');
+      price.append(el('span', 'price-tag', c.giaMoi), el('span', 'price-old', c.giaCu));
+
+      const act = el('div', 'card-actions');
+      const b1 = el('a', 'btn-card btn-buy btn-full', '🛒 Đặt Mua Qua Zalo');
+      b1.href = "https://zalo.me" + CAU_HINH.soDienThoai; b1.target = '_blank';
+      act.append(b1);
+
+      body.append(info, price, act);
+      card.append(cover, body);
+      cableGrid.appendChild(card);
+    });
+
+    document.getElementById('searchInput').addEventListener('input', function() {
+      const kw = this.value.toLowerCase().trim();
+      document.querySelectorAll('.item-card').forEach(c => {
+        c.style.display = c.dataset.name.includes(kw) ? 'flex' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>
